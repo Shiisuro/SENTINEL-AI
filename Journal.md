@@ -163,3 +163,91 @@ Première expérience de construction d'un agent avec Python.
 Les bases de l'architecture agentique commencent à être comprises : séparation entre décision et exécution, utilisation d'outils et organisation modulaire.
 
 **Progression :** les premières briques techniques de SENTINEL AI sont fonctionnelles.
+
+
+# Session 3 — Intégration d'un LLM et Tool Calling
+
+## 1. Objectifs de la session
+
+- Installer et utiliser un LLM local avec Ollama.
+- Connecter le modèle Qwen à SENTINEL AI.
+- Comprendre comment un LLM peut choisir un outil.
+- Mettre en place le Tool Calling.
+- Construire une première boucle agentique.
+
+## 2. Travail réalisé
+
+- Installation d'Ollama.
+- Téléchargement du modèle `qwen2.5:7b`.
+- Installation de la bibliothèque Python `ollama`.
+- Création du fichier `agents/llm_test.py`.
+- Connexion de Python à Qwen.
+- Intégration de Qwen dans `FirstAgent`.
+- Remplacement de la sélection d'outils codée en dur par le Tool Calling.
+- Connexion des outils `analyze_logs` et `analyze_network`.
+- Modification de `act()` pour retourner les résultats.
+- Modification de `run()` pour transmettre les résultats à Qwen.
+- Test réussi de la boucle complète.
+
+## 3. Commandes utilisées
+
+```powershell
+ollama --version
+ollama pull qwen2.5:7b
+ollama run qwen2.5:7b
+pip install ollama
+python -m agents.llm_test
+python -m agents.first_agent
+```
+
+## 4. Notions apprises
+
+- LLM : modèle capable de comprendre et générer du texte.
+- Ollama : outil permettant d'exécuter des modèles localement.
+- Qwen : modèle de langage utilisé comme cerveau de SENTINEL.
+- API Python : moyen de communiquer avec le modèle.
+- Tool Calling : mécanisme permettant au LLM de demander l'utilisation d'une fonction.
+- Exécution d'outils : Python reste responsable de l'exécution.
+- Boucle agentique : décision, action, observation et analyse.
+- Transmission du résultat d'un outil au LLM.
+
+## 5. Difficultés rencontrées
+
+- Installation et premier démarrage d'Ollama.
+- Chargement initial du modèle Qwen.
+- Compréhension de la communication entre Python et le LLM.
+- Différence entre une réponse textuelle indiquant un outil et un véritable Tool Calling.
+
+Ces difficultés ont été résolues et les tests ont fonctionné.
+
+## 6. État actuel de SENTINEL AI
+
+SENTINEL est désormais capable de :
+
+1. Recevoir une mission.
+2. Demander à Qwen de choisir un outil.
+3. Récupérer le Tool Calling.
+4. Exécuter l'outil avec Python.
+5. Récupérer les résultats.
+6. Transmettre les résultats à Qwen.
+7. Produire une analyse finale.
+
+Les outils utilisent encore des événements fictifs. L'analyse de véritables journaux de sécurité reste à développer.
+
+## 7. Prochaine session
+
+- Renforcer la gestion des erreurs.
+- Sécuriser la sélection et l'exécution des outils.
+- Structurer les résultats des outils.
+- Améliorer l'architecture de l'agent.
+- Préparer l'évolution vers une architecture multi-agents.
+
+## 8. Bilan personnel
+
+Cette session représente une avancée importante dans SENTINEL AI.
+
+Le projet ne se limite plus à des règles Python prédéfinies. Un LLM intervient maintenant dans la prise de décision et peut demander l'exécution d'outils.
+
+Une première boucle agentique fonctionne : le modèle choisit un outil, Python l'exécute, puis le modèle analyse les résultats.
+
+J'ai mieux compris le fonctionnement concret d'un agent IA et la différence entre un simple chatbot et un agent capable d'utiliser des outils.
