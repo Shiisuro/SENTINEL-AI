@@ -1,0 +1,1 @@
+print("SENTINEL AI is alive")
