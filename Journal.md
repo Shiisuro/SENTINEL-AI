@@ -338,3 +338,101 @@ Le projet ne repose plus uniquement sur des conditions Python prédéfinies : un
 
 J'ai découvert le fonctionnement du Tool Calling et commencé à comprendre comment construire un agent IA capable d'utiliser des outils, d'observer leurs résultats et de produire une conclusion.
 
+# SESSION 4 — ARCHITECTURE MULTI-AGENTS
+
+## 1. Objectifs de la session
+
+- Commencer à construire une architecture multi-agents.
+- Créer des agents spécialisés.
+- Comprendre le rôle d'un orchestrateur.
+- Faire communiquer plusieurs agents dans un même programme.
+
+## 2. Travail réalisé
+
+### Création du Log Agent
+- Création de `agents/log_agent.py`.
+- Création de la classe `LogAgent`.
+- Connexion à l'outil `analyze_logs`.
+- L'agent récupère et renvoie les résultats de l'analyse des logs.
+
+### Création du Network Agent
+- Création de `agents/network_agent.py`.
+- Création de la classe `NetworkAgent`.
+- Connexion à l'outil `analyze_network`.
+- L'agent récupère et renvoie les résultats de l'analyse réseau.
+
+### Test des deux agents
+- Création de `agents/test_agents.py`.
+- Exécution des deux agents.
+- Vérification de leurs résultats.
+- Test réussi.
+
+### Création de l'orchestrateur
+- Création de `agents/orchestrator.py`.
+- Création de la classe `SentinelOrchestrator`.
+- Initialisation des agents spécialisés.
+- Réception d'une mission.
+- Lancement successif des agents.
+- Regroupement des résultats dans un dictionnaire.
+- Affichage d'un rapport global.
+
+Le test de l'orchestrateur a réussi.
+
+## 3. Commandes utilisées
+
+```powershell
+black agents/test_agents.py
+python -m agents.test_agents
+
+black agents/orchestrator.py
+python -m agents.orchestrator
+```
+
+## 4. Notions apprises
+
+- Architecture multi-agents.
+- Spécialisation des agents.
+- Orchestration.
+- Classes et objets Python.
+- Instanciation des agents.
+- Appels de méthodes entre classes.
+- Dictionnaires Python.
+- Regroupement des résultats.
+- Organisation modulaire d'un projet.
+
+## 5. Difficultés rencontrées
+
+La principale étape consistait à organiser les agents dans des fichiers séparés et à les faire communiquer avec un orchestrateur central.
+
+Les tests ont permis de vérifier que chaque agent fonctionne et que l'orchestrateur récupère correctement leurs résultats.
+
+## 6. État actuel de SENTINEL AI
+
+Le projet possède maintenant :
+
+- Un premier agent connecté à Qwen via Ollama.
+- Un système de Tool Calling.
+- Un Log Agent.
+- Un Network Agent.
+- Un orchestrateur central.
+- Un premier rapport regroupant les résultats des agents.
+
+L'orchestrateur lance actuellement les deux agents systématiquement. La sélection intelligente des agents par un LLM reste à développer.
+
+Les données analysées sont encore fictives.
+
+## 7. Prochaine session
+
+- Faire évoluer l'orchestrateur pour le rendre intelligent.
+- Lui permettre de comprendre une mission.
+- Lui permettre de choisir les agents nécessaires.
+- Introduire progressivement un état partagé entre les agents.
+- Renforcer le fonctionnement réellement agentique du système.
+
+## 8. Bilan personnel
+
+Cette session marque le passage d'un agent isolé à une première architecture multi-agents.
+
+J'ai appris à séparer les responsabilités entre plusieurs agents et à centraliser leur fonctionnement avec un orchestrateur.
+
+Le projet commence à prendre la forme d'une véritable plateforme Agentic AI appliquée à la cybersécurité.
