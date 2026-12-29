@@ -436,3 +436,105 @@ Cette session marque le passage d'un agent isolé à une première architecture 
 J'ai appris à séparer les responsabilités entre plusieurs agents et à centraliser leur fonctionnement avec un orchestrateur.
 
 Le projet commence à prendre la forme d'une véritable plateforme Agentic AI appliquée à la cybersécurité.
+
+# SESSION 5 — Intégration du Planner LLM dans l'Orchestrator
+
+## 1. Objectifs de la session
+
+L'objectif était de connecter le Planner développé avec Qwen 2.5 à notre Orchestrator afin de rendre la sélection des agents intelligente et dynamique.
+
+Nous voulions que SENTINEL AI puisse :
+- Comprendre une mission formulée en langage naturel.
+- Déterminer quels agents doivent intervenir.
+- Transmettre le plan à l'Orchestrator.
+- Exécuter uniquement les agents sélectionnés.
+- Ignorer les missions qui ne correspondent pas à ses capacités.
+
+## 2. Travail réalisé
+
+**Connexion du Planner à l'Orchestrator**
+
+Modification complète de `agents/orchestrator.py` pour intégrer `SentinelPlanner`.
+
+L'Orchestrator utilise maintenant le Planner pour obtenir un plan avant de lancer les agents.
+
+Le fonctionnement est désormais :
+
+1. Réception d'une mission.
+2. Analyse de la mission par Qwen via le Planner.
+3. Sélection des agents nécessaires.
+4. Transmission du plan à l'Orchestrator.
+5. Exécution des agents sélectionnés.
+6. Regroupement des résultats dans un rapport global.
+
+**Tests réalisés**
+
+Trois scénarios ont été vérifiés :
+
+- Mission d'analyse des logs : seul le Log Agent est exécuté.
+- Mission d'analyse réseau : seul le Network Agent est exécuté.
+- Mission hors sujet (recette de gâteau) : aucun agent n'est sélectionné ni exécuté.
+
+Les trois scénarios ont donné les résultats attendus.
+
+## 3. Commandes utilisées
+
+```powershell
+black agents/orchestrator.py
+python -m agents.orchestrator
+```
+
+## 4. Notions apprises
+
+- Intégration d'un module LLM dans une architecture Python.
+- Séparation entre planification et exécution.
+- Rôle d'un orchestrateur dans un système multi-agents.
+- Sélection dynamique d'agents.
+- Utilisation d'un plan JSON pour communiquer entre composants.
+- Importance de limiter les capacités d'un système aux agents autorisés.
+- Gestion des missions hors périmètre.
+
+## 5. Difficultés rencontrées
+
+Au début, l'ancien code de l'Orchestrator était toujours utilisé.
+
+Cela empêchait le Planner d'intervenir et les deux agents étaient encore exécutés selon l'ancienne logique.
+
+Le problème a été identifié en vérifiant la présence de l'initialisation du Planner et de son appel dans la méthode `run()`.
+
+Le fichier a ensuite été entièrement remplacé et les tests ont confirmé le bon fonctionnement de la nouvelle architecture.
+
+## 6. État actuel de SENTINEL AI
+
+L'architecture contient maintenant :
+
+- **SentinelPlanner** : utilise Qwen 2.5 pour analyser les missions et sélectionner les agents.
+- **SentinelOrchestrator** : coordonne l'exécution selon le plan.
+- **LogAgent** : réalise l'analyse des logs.
+- **NetworkAgent** : réalise l'analyse réseau.
+- **Log Tools et Network Tools** : fournissent les fonctions d'analyse utilisées par les agents.
+
+Le système dispose d'une première architecture multi-agents avec planification par LLM.
+
+Attention : les agents spécialisés utilisent encore des fonctions Python relativement simples et les données analysées sont fictives. Le système reste un prototype.
+
+## 7. Prochaine session
+
+Approfondir l'architecture actuelle avant d'ajouter de nouvelles fonctionnalités.
+
+Objectifs :
+- Comprendre précisément le rôle de chaque composant.
+- Étudier la circulation des informations entre les agents.
+- Identifier les limites de l'architecture actuelle.
+- Réfléchir à la mise en place d'un état partagé (Shared State).
+- Préparer les prochaines évolutions vers un système multi-agents plus autonome et robuste.
+
+## 8. Bilan personnel
+
+Cette session a permis de franchir une étape importante dans le développement de SENTINEL AI.
+
+Le système ne repose plus uniquement sur un orchestrateur déterministe qui lance systématiquement les agents : il utilise maintenant un LLM pour analyser une mission et choisir les agents pertinents.
+
+J'ai également pu vérifier que le système sait ne sélectionner aucun agent lorsqu'une mission est hors de son domaine.
+
+La prochaine étape sera de mieux comprendre et renforcer cette architecture pour construire progressivement une véritable plateforme Agentic AI.
