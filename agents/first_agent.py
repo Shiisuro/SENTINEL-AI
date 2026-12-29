@@ -1,25 +1,18 @@
 import ollama
+
 from tools.log_tools import analyze_logs
 from tools.network_tools import analyze_network
+
+
 class FirstAgent:
     def __init__(self, name):
         self.name = name
+        self.max_steps = 5
 
-    def think(self, mission):
-        print(f"\n[{self.name}] Mission reçue : {mission}")
-
+    def think(self, messages):
         response = ollama.chat(
             model="qwen2.5:7b",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "Tu es le cerveau de SENTINEL AI. Choisis l'outil adapté à la mission."
-                },
-                {
-                    "role": "user",
-                    "content": mission
-                }
-            ],
+            messages=messages,
             tools=[
                 {
                     "type": "function",
@@ -29,9 +22,9 @@ class FirstAgent:
                         "parameters": {
                             "type": "object",
                             "properties": {},
-                            "required": []
-                        }
-                    }
+                            "required": [],
+                        },
+                    },
                 },
                 {
                     "type": "function",
@@ -41,79 +34,98 @@ class FirstAgent:
                         "parameters": {
                             "type": "object",
                             "properties": {},
-                            "required": []
-                        }
-                    }
-                }
-            ]
+                            "required": [],
+                        },
+                    },
+                },
+            ],
         )
 
-        tool_calls = response.message.tool_calls
-
-        if tool_calls:
-            action = tool_calls[0].function.name
-            print(f"[{self.name}] Outil demandé par Qwen : {action}")
-            return action
-
-        print("[AGENT] Aucun outil sélectionné.")
-        return "unknown"
-
-        action = response["message"]["content"].strip()
-
-        print(f"[{self.name}] Décision de Qwen : {action}")
-
-        return action
+        return response
 
     def act(self, action):
         if action == "analyze_logs":
-            print("[AGENT] Je lance l'analyse des logs.")
-
+            print("[AGENT] Exécution de l'analyse des logs...")
             results = analyze_logs()
 
         elif action == "analyze_network":
-            print("[AGENT] Je lance l'analyse réseau.")
-
+            print("[AGENT] Exécution de l'analyse réseau...")
             results = analyze_network()
 
         else:
-            print("[AGENT] Je ne sais pas traiter cette mission.")
-            return
+            print(f"[AGENT] Outil non autorisé : {action}")
+            return None
 
         print("[AGENT] Résultats reçus :")
 
         for event in results:
             print(f"- {event}")
-            return results
+
+        return results
 
     def run(self, mission):
-        action = self.think(mission)
+        print(f"\n[{self.name}] Mission reçue : {mission}")
 
-        results = self.act(action)
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "Tu es le cerveau de SENTINEL AI, un agent spécialisé "
+                    "dans l'analyse de sécurité informatique. "
+                    "Tu dois utiliser les outils disponibles pour mener "
+                    "une investigation approfondie. "
+                    "IMPORTANT : si l'analyse des logs révèle une adresse IP "
+                    "inconnue, une connexion inhabituelle ou une activité "
+                    "suspecte, tu DOIS appeler analyze_network avant de conclure. "
+                    "Ne demande jamais à l'utilisateur si tu dois lancer cet outil : "
+                    "prends toi-même cette décision. "
+                    "Après chaque outil, analyse ses résultats et décide "
+                    "de la prochaine action. "
+                    "Quand tu as suffisamment d'informations, donne une conclusion claire. "
+                    "Ne demande jamais d'outil pour une mission sans rapport "
+                    "avec la cybersécurité."
+                ),
+            },
+            {
+                "role": "user",
+                "content": mission,
+            },
+        ]
 
-        if results is None:
-            print("[AGENT] Impossible de poursuivre la mission.")
-            return
+        for step in range(self.max_steps):
+            print(f"\n[AGENT] Étape de réflexion {step + 1}/{self.max_steps}")
 
-        print("\n[AGENT] J'envoie les résultats à Qwen pour analyse...")
+            response = self.think(messages)
+            messages.append(response.message)
 
-        response = ollama.chat(
-            model="qwen2.5:7b",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "Tu es l'agent SENTINEL AI. Analyse les résultats de l'outil et rédige une conclusion claire sur les événements détectés. N'invente aucune information."
-                },
-                {
-                    "role": "user",
-                    "content": f"Mission : {mission}\nRésultats : {results}"
-                }
-            ]
-        )
+            tool_calls = response.message.tool_calls
 
-        print("\n[SENTINEL] Analyse finale :")
-        print(response.message.content)
+            if not tool_calls:
+                print("\n[SENTINEL] Analyse finale :")
+                print(response.message.content)
+                return
+
+            for tool_call in tool_calls:
+                action = tool_call.function.name
+
+                print(f"[SENTINEL] Qwen demande : {action}")
+
+                results = self.act(action)
+
+                if results is None:
+                    print("[AGENT] Arrêt : outil non disponible.")
+                    return
+
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_name": action,
+                        "content": "\n".join(results),
+                    }
+                )
+
+        print("[AGENT] Limite d'actions atteinte. Arrêt de la mission.")
 
 
 agent = FirstAgent("SENTINEL")
-
 agent.run("Analyse les logs de sécurité")
