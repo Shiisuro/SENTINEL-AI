@@ -1,6 +1,8 @@
 from agents.log_agent import LogAgent
 from agents.network_agent import NetworkAgent
 from agents.planner import SentinelPlanner
+from agents.shared_state import SentinelState
+from agents.verifier_agent import VerifierAgent
 
 
 class SentinelOrchestrator:
@@ -9,6 +11,7 @@ class SentinelOrchestrator:
         self.planner = SentinelPlanner()
         self.log_agent = LogAgent()
         self.network_agent = NetworkAgent()
+        self.verifier_agent = VerifierAgent()
 
     def run(self, mission):
 
@@ -18,38 +21,45 @@ class SentinelOrchestrator:
 
         print(f"\nMission reçue : {mission}")
 
-        # Le Planner construit le plan avec Qwen.
+        # 1. Planification
         plan = self.planner.plan(mission)
 
         print("\n[ORCHESTRATOR] Plan établi.")
         print("Agents sélectionnés :", plan["selected_agents"])
         print("Raison :", plan["reason"])
 
-        results = {
-            "mission": mission,
-            "plan": plan,
-            "agents_results": {},
-        }
+        # 2. Création de l'état partagé
+        state = SentinelState(mission)
+        state.update("plan", plan)
 
-        # Python exécute uniquement les agents sélectionnés.
+        # 3. Exécution des agents d'analyse
         for agent_name in plan["selected_agents"]:
 
             if agent_name == "log_agent":
-                results["agents_results"]["logs"] = self.log_agent.run()
+                self.log_agent.run(state)
 
             elif agent_name == "network_agent":
-                results["agents_results"]["network"] = self.network_agent.run()
+                self.network_agent.run(state)
+
+        # 4. Vérification des résultats
+        if plan["selected_agents"]:
+            self.verifier_agent.run(state)
 
         print("\n[ORCHESTRATOR] Mission terminée.")
 
-        return results
+        # 5. Affichage de l'état final
+        state.display()
+
+        return state.data
 
 
 if __name__ == "__main__":
 
     orchestrator = SentinelOrchestrator()
 
-    final_results = orchestrator.run("Prépare-moi une recette de gâteau au chocolat.")
+    final_results = orchestrator.run(
+        "Analyse les logs suspects et vérifie si le réseau présente des activités inhabituelles."
+    )
 
     print("\n========== RAPPORT GLOBAL ==========")
     print(final_results)

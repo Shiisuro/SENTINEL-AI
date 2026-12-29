@@ -538,3 +538,77 @@ Le système ne repose plus uniquement sur un orchestrateur déterministe qui lan
 J'ai également pu vérifier que le système sait ne sélectionner aucun agent lorsqu'une mission est hors de son domaine.
 
 La prochaine étape sera de mieux comprendre et renforcer cette architecture pour construire progressivement une véritable plateforme Agentic AI.
+
+# SESSION 6 — Shared State et collaboration multi-agents
+
+## 1. Objectifs de la session
+- Comprendre le fonctionnement d'un Shared State.
+- Permettre aux agents de partager leurs informations.
+- Connecter le Shared State à l'Orchestrator.
+- Créer un premier Verifier Agent.
+- Tester la détection d'incohérences.
+
+## 2. Travail réalisé
+- Création de `agents/shared_state.py`.
+- Création de la classe `SentinelState`.
+- Ajout des méthodes `update()`, `get()` et `display()`.
+- Modification du Log Agent pour enregistrer ses résultats dans le Shared State.
+- Modification du Network Agent pour récupérer les résultats du Log Agent.
+- Intégration du Shared State dans l'Orchestrator.
+- Création du `Verifier Agent`.
+- Intégration du Verifier Agent dans l'Orchestrator.
+- Création de `agents/test_verifier.py`.
+- Test réussi de cohérence et test réussi de détection d'incohérence.
+
+## 3. Commandes utilisées
+- `black agents/shared_state.py`
+- `python -m agents.shared_state`
+- `black agents/log_agent.py`
+- `black agents/network_agent.py`
+- `black agents/orchestrator.py`
+- `python -m agents.orchestrator`
+- `black agents/verifier_agent.py`
+- `black agents/test_verifier.py`
+- `python -m agents.test_verifier`
+
+## 4. Notions apprises
+- Shared State : espace de données commun aux agents.
+- `update()` : enregistrer ou modifier une information.
+- `get()` : récupérer une information.
+- Partage de contexte entre agents.
+- Orchestration multi-agents.
+- Vérification des résultats.
+- Détection d'incohérences.
+- Utilisation de `any()` en Python.
+- Différence entre vérification déterministe et raisonnement par LLM.
+
+## 5. Difficultés rencontrées
+- Adapter les agents pour qu'ils utilisent le même état partagé.
+- Faire circuler les résultats entre les agents.
+- Organiser l'ordre d'exécution dans l'Orchestrator.
+- Comprendre comment détecter les désaccords entre observations.
+
+## 6. État actuel de SENTINEL AI
+Le projet possède maintenant :
+- Un Planner utilisant Qwen 2.5.
+- Un Orchestrator Python.
+- Un Log Agent.
+- Un Network Agent.
+- Un Shared State commun.
+- Un Verifier Agent basé sur des règles Python.
+
+Les tests de partage des résultats et de détection d'incohérences sont réussis.
+
+Les analyses utilisent encore des données fictives. Le Verifier Agent ne garantit pas la véracité des observations et ne couvre pas encore tous les cas possibles.
+
+## 7. Prochaine session
+- Améliorer le mécanisme de vérification.
+- Introduire progressivement le raisonnement par LLM dans les agents.
+- Préparer une architecture plus avancée avec gestion du contexte et des décisions.
+
+## 8. Bilan personnel
+Cette session m'a permis de comprendre comment plusieurs agents peuvent collaborer grâce à une mémoire de travail commune.
+
+J'ai également découvert l'intérêt d'un agent chargé de vérifier les résultats des autres agents plutôt que de faire confiance aveuglément à leurs conclusions.
+
+SENTINEL AI commence à prendre une véritable forme de système multi-agents.
