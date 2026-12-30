@@ -1,3 +1,4 @@
+from agents.report_agent import ReportAgent
 from agents.log_agent import LogAgent
 from agents.network_agent import NetworkAgent
 from agents.planner import SentinelPlanner
@@ -12,6 +13,7 @@ class SentinelOrchestrator:
         self.log_agent = LogAgent()
         self.network_agent = NetworkAgent()
         self.verifier_agent = VerifierAgent()
+        self.report_agent = ReportAgent()
 
     def run(self, mission):
 
@@ -46,6 +48,9 @@ class SentinelOrchestrator:
             self.verifier_agent.run(state)
 
         print("\n[ORCHESTRATOR] Mission terminée.")
+
+        # 5. Génération du rapport final.
+        self.report_agent.run(state)
 
         # 5. Affichage de l'état final
         state.display()

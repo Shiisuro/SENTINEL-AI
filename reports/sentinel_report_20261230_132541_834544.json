@@ -1,0 +1,20 @@
+{
+    "summary": "Le réseau et les logs de l'entreprise ont montré plusieurs activités suspectes, y compris des tentatives de connexion échouées, des adresses IP inconnues, des connexions inhabituelles, du trafic réseau inhabituel et des ports inhabituels. Ces signes suggèrent une activité potentielle de sécurité non authentique.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée",
+        "Adresse IP inconnue détectée",
+        "Connexion inhabituelle",
+        "Connexion détectée depuis une IP inconnue",
+        "Trafic réseau inhabituel",
+        "Port inhabituel détecté"
+    ],
+    "recommendations": [
+        "Configurer des règles d'iptables pour bloquer l'adresse IP inconnue",
+        "Vérifier l'origine des connexions inhabituelles et bloquer toute source suspecte",
+        "Augmenter le suivi et l'analyse des logs pour détecter toute activité suspecte",
+        "Examiner les ports ouverts sur les machines pour bloquer les ports non utilisés",
+        "Mettre en place des solutions de protection contre les accès non autorisés"
+    ],
+    "generated_at": "2026-12-30T13:25:41+01:00"
+}
