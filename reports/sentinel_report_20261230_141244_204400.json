@@ -1,0 +1,20 @@
+{
+    "summary": "Les logiciels d'agent ont identifié plusieurs activités suspectes dans les logs et sur le réseau, incluant des tentatives d'connexion échouées, des connexions inhabituelles et du trafic réseau inhabituel. Ces observations suggèrent potentiellement une activité non authentifiée ou une tentative d'attaque.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée depuis une IP inconnue",
+        "Adresse IP inconnue détectée sans connexion spécifique",
+        "Connexion inhabituelle et trafic réseau inhabituel",
+        "Port inhabituel détecté"
+    ],
+    "recommendations": [
+        "Effectuer une vérification approfondie des IP inconnues et de leurs activités associées.",
+        "Surveiller de près le trafic réseau inhabituel et les connexions aux ports inhabituels.",
+        "Établir une procédure pour isoler et analyser les connexions suspectes.",
+        "Augmenter la surveillance des tentatives d'connexion échouées et leur analyse.",
+        "Vérifier la configuration réseau pour éliminer les connexions non nécessaires ou suspectes."
+    ],
+    "verification_status": "issues_found",
+    "verification_complete": true,
+    "generated_at": "2026-12-30T14:12:44+01:00"
+}

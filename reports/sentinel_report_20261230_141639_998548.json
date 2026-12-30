@@ -1,0 +1,22 @@
+{
+    "summary": "Cette analyse a repéré plusieurs activités inhabituelles sur le réseau et dans les journaux, y compris des connexions échouées, des connexions depuis des IP inconnues et du trafic réseau inhabituel. Ces observations sont considérées comme potentiellement suspectes et pourraient indiquer une tentative d'intrusion ou une activité non autorisée.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée",
+        "Adresse IP inconnue détectée",
+        "Connexion inhabituelle",
+        "Connexion détectée depuis une IP inconnue",
+        "Trafic réseau inhabituel",
+        "Port inhabituel détecté"
+    ],
+    "recommendations": [
+        "Vérifier l'authenticité et l'identité des IP inconnues",
+        "Examiner les tentatives de connexion échouées en détail",
+        "Surveiller le trafic réseau inhabituel et identifier les services cibles",
+        "Évaluer la nécessité de mettre à jour ou de modifier les paramètres de pare-feu et de sécurité",
+        "Exécuter des tests de vulnérabilité sur les systèmes affectés"
+    ],
+    "verification_status": "issues_found",
+    "verification_complete": true,
+    "generated_at": "2026-12-30T14:16:39+01:00"
+}

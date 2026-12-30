@@ -1,4 +1,5 @@
 import json
+
 import ollama
 
 
@@ -12,9 +13,17 @@ class SentinelPlanner:
             "network_agent": "Analyse les connexions et événements réseau.",
         }
 
+        self.execution_order = [
+            "log_agent",
+            "network_agent",
+        ]
+
     def plan(self, mission):
 
-        agents_description = json.dumps(self.available_agents, ensure_ascii=False)
+        agents_description = json.dumps(
+            self.available_agents,
+            ensure_ascii=False,
+        )
 
         response = ollama.chat(
             model=self.model,
@@ -25,17 +34,15 @@ class SentinelPlanner:
                     "content": (
                         "Tu es le planificateur de SENTINEL AI, "
                         "une plateforme d'analyse de cybersécurité. "
-                        "Tu dois choisir les agents nécessaires "
-                        "pour réaliser une mission. "
-                        "Agents disponibles : "
-                        f"{agents_description}. "
-                        "Réponds uniquement avec un JSON contenant "
-                        "deux champs : selected_agents (une liste "
-                        "d'identifiants d'agents) et reason "
-                        "(une explication courte). "
+                        "Choisis uniquement les agents nécessaires "
+                        "à la mission. "
+                        f"Agents disponibles : {agents_description}. "
+                        "Réponds uniquement en JSON avec deux champs : "
+                        "selected_agents (liste d'identifiants) et "
+                        "reason (explication courte). "
                         "N'invente aucun agent. "
-                        "Si la mission ne concerne aucun agent "
-                        "disponible, retourne une liste vide."
+                        "Si aucun agent ne correspond, retourne "
+                        "une liste vide."
                     ),
                 },
                 {
@@ -45,7 +52,7 @@ class SentinelPlanner:
             ],
         )
 
-        raw_content = response["message"]["content"]
+        raw_content = response.message.content
         plan = json.loads(raw_content)
 
         selected_agents = plan.get("selected_agents", [])
@@ -53,14 +60,25 @@ class SentinelPlanner:
         if not isinstance(selected_agents, list):
             raise ValueError("La liste des agents est invalide.")
 
-        # Sécurité : seuls les agents autorisés sont acceptés.
         selected_agents = [
-            agent for agent in selected_agents if agent in self.available_agents
+            agent
+            for agent in selected_agents
+            if isinstance(agent, str) and agent in self.available_agents
+        ]
+
+        selected_agents = list(dict.fromkeys(selected_agents))
+
+        # Respect des dépendances entre agents.
+        ordered_agents = [
+            agent for agent in self.execution_order if agent in selected_agents
         ]
 
         return {
-            "selected_agents": list(dict.fromkeys(selected_agents)),
-            "reason": plan.get("reason", "Aucune explication fournie."),
+            "selected_agents": ordered_agents,
+            "reason": plan.get(
+                "reason",
+                "Aucune explication fournie.",
+            ),
         }
 
 
@@ -68,7 +86,10 @@ if __name__ == "__main__":
 
     planner = SentinelPlanner()
 
-    mission = "Analyse les connexions réseau inhabituelles."
+    mission = (
+        "Analyse les logs suspects et vérifie "
+        "si le réseau présente des activités inhabituelles."
+    )
 
     result = planner.plan(mission)
 

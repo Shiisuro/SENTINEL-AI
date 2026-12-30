@@ -1,0 +1,11 @@
+{
+    "summary": "Il semble que la mission demandée ne concerne pas la cybersécurité. Les informations fournies ne contiennent pas d'observations pertinentes pour évaluer la sécurité d'un réseau ou d'un système informatique.",
+    "risk_level": "low",
+    "findings": [
+        "Attention : la vérification LLM n'a pas abouti. Les conclusions doivent être examinées manuellement."
+    ],
+    "recommendations": [],
+    "verification_status": "unavailable",
+    "verification_complete": false,
+    "generated_at": "2026-12-30T15:11:01+01:00"
+}

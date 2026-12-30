@@ -1,0 +1,20 @@
+{
+    "summary": "Le rapport révèle plusieurs activités inhabituelles dans le réseau et les logs de connexion, potentiellement indiquant une menace. Ces activités comprennent des tentatives de connexion échouées, des connexions d'IP inconnues et des trafics réseau inhabituels.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée",
+        "Adresse IP inconnue détectée",
+        "Connexion inhabituelle",
+        "Connexion détectée depuis une IP inconnue",
+        "Trafic réseau inhabituel",
+        "Port inhabituel détecté"
+    ],
+    "recommendations": [
+        "Effectuer une vérification approfondie de l'IP inconnue et de la nature du trafic réseau.",
+        "Mettre à jour les pare-feu et les systèmes d'authentification pour renforcer les mesures de sécurité.",
+        "Configurer des alertes pour détecter rapidement toute nouvelle activité suspecte.",
+        "Effectuer un audit régulier des connexions réseau et des journaux de systèmes.",
+        "Former le personnel à la reconnaissance des menaces et à la sécurité des informations."
+    ],
+    "generated_at": "2026-12-30T13:56:12+01:00"
+}

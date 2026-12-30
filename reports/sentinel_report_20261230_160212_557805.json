@@ -1,0 +1,20 @@
+{
+    "summary": "Le rapport indique une série d'activités inhabituelles et suspectes dans le réseau, y compris des tentatives de connexion échouées et des connexions depuis des adresses IP inconnues. De plus, des activités de réseau inhabituelles et l'utilisation de ports inhabituels sont également signalées. Ces observations suggèrent un niveau de risque medium à high, nécessitant des mesures correctives.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée depuis une IP inconnue",
+        "Connexion inhabituelle depuis une IP inconnue",
+        "Trafic réseau inhabituel",
+        "Port inhabituel détecté"
+    ],
+    "recommendations": [
+        "Augmenter la surveillance de l'activité réseau et des connexions entrantes/sortantes.",
+        "Mettre à jour la liste noire d'adresses IP suspectes.",
+        "Vérifier et mettre à jour les paramètres de pare-feu pour bloquer les ports inhabituels.",
+        "Exécuter un scan de sécurité complet sur le système pour identifier et corriger toute vulnérabilité potentielle.",
+        "Mettons en place des procédures de logging et de monitoring plus approfondies pour détecter les activités suspectes plus rapidement."
+    ],
+    "verification_status": "issues_found",
+    "verification_complete": true,
+    "generated_at": "2026-12-30T16:02:12+01:00"
+}

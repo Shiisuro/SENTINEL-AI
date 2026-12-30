@@ -689,3 +689,80 @@ Les analyses utilisent encore des données fictives et certaines étapes reposen
 Cette session marque une étape importante : SENTINEL AI possède désormais une interface graphique et peut être utilisé sans passer directement par le terminal pour lancer une mission.
 
 Le projet commence à prendre la forme d'une véritable plateforme multi-agents orientée cybersécurité. Il reste du travail pour renforcer l'autonomie, la fiabilité et la pertinence des agents, mais une première version fonctionnelle est maintenant disponible.
+
+
+# Session 8 — Renforcement de l'intelligence et de la fiabilité multi-agents
+
+## 1. Objectifs de la session
+- Améliorer la collaboration entre les agents.
+- Renforcer les décisions du Planner.
+- Fiabiliser les vérifications et les rapports.
+- Ajouter une gestion des erreurs au niveau de l'orchestrateur.
+- Tester les situations normales et les pannes volontaires.
+
+## 2. Travail réalisé
+- Amélioration du Network Agent : Qwen compare désormais les observations des logs et du réseau.
+- Amélioration du Planner : ajout d'un ordre d'exécution déterministe pour respecter les dépendances.
+- Renforcement du Verifier Agent : validation des réponses JSON et gestion des erreurs LLM.
+- Renforcement du Report Agent : prise en compte des échecs et génération de rapports prudents.
+- Amélioration du Shared State : suivi des statuts des agents, des erreurs et de l'état global de la mission.
+- Modification de l'Orchestrator : gestion des erreurs individuelles et arrêt des agents dépendants lorsque nécessaire.
+- Ajout du refus des missions hors périmètre.
+- Tests de fonctionnement normal, de mission non pertinente et d'échec volontaire d'un agent.
+
+## 3. Commandes utilisées
+```powershell
+black agents/network_agent.py
+black agents/planner.py
+black agents/verifier_agent.py
+black agents/report_agent.py
+black agents/shared_state.py
+black agents/orchestrator.py
+
+python -m agents.orchestrator
+python -m agents.test_verifier
+python -m agents.test_report
+python -m agents.shared_state
+```
+
+## 4. Notions apprises
+- Dépendances entre agents.
+- Analyse croisée avec un LLM.
+- Validation des sorties JSON.
+- Gestion des exceptions Python.
+- Suivi d'état partagé.
+- Gestion des échecs partiels.
+- Séparation entre décisions du LLM et règles déterministes Python.
+- Fiabilité des systèmes multi-agents.
+
+## 5. Difficultés rencontrées
+- Erreur de syntaxe lors du remplacement du Report Agent.
+- Incompatibilité entre l'appel de SentinelState.get() et sa signature initiale.
+- Correction de la gestion des erreurs dans les rapports.
+- Tests avec panne volontaire du Log Agent.
+
+Les difficultés ont été corrigées.
+
+## 6. État actuel de SENTINEL AI
+Le projet dispose maintenant :
+- D'un Planner utilisant Qwen.
+- D'un Log Agent.
+- D'un Network Agent avec analyse croisée par Qwen.
+- D'un Verifier Agent avec gestion des erreurs.
+- D'un Report Agent capable de produire des rapports prudents.
+- D'un Shared State enrichi.
+- D'un Orchestrator avec suivi des erreurs.
+- D'un mécanisme de refus des missions hors périmètre.
+- D'une sauvegarde JSON et d'un historique des rapports.
+- D'une interface Streamlit déjà créée et testée.
+
+Les tests normaux et les scénarios d'échec volontaire ont été exécutés avec succès.
+
+## 7. Prochaine session
+- Améliorer l'interface et l'exploitation de l'historique.
+- Renforcer les tests automatisés.
+- Préparer la migration vers LangGraph.
+- Développer une orchestration plus dynamique et une meilleure autonomie des agents.
+
+## 8. Bilan personnel
+Cette session a permis de faire évoluer SENTINEL AI vers une architecture multi-agents plus robuste. Les agents collaborent davantage, les dépendances sont contrôlées et les erreurs sont mieux gérées. Le projet se rapproche d'une plateforme Agentic AI présentable dans un portfolio technique.

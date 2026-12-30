@@ -1,0 +1,20 @@
+{
+    "summary": "L'analyse est incomplète en raison d'un ou plusieurs échecs techniques. Il est impossible de conclure que le système est sain ou compromis.",
+    "risk_level": "medium",
+    "findings": [
+        "L'analyse n'a pas pu être menée à son terme.",
+        "Aucune conclusion fiable sur l'absence ou la présence d'une menace ne peut être tirée.",
+        "Agent en échec : log_agent",
+        "Agent en échec : network_agent",
+        "Erreur signalée : Erreur volontaire pour tester l'orchestrateur.",
+        "Erreur signalée : Exécution annulée : le Log Agent a échoué."
+    ],
+    "recommendations": [
+        "Corriger les erreurs signalées avant de relancer l'analyse.",
+        "Relancer les agents qui ont échoué.",
+        "Ne pas considérer cette analyse comme une validation de la sécurité du système."
+    ],
+    "verification_status": "unavailable",
+    "verification_complete": false,
+    "generated_at": "2026-12-30T15:58:38+01:00"
+}

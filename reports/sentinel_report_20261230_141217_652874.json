@@ -1,0 +1,23 @@
+{
+    "summary": "Cette analyse a révélé plusieurs activités suspectes, notamment des tentatives de connexion échouées et des connexions provenant d'IP inconnues. Il y a également un trafic réseau inhabituel et un port inhabituel détecté.",
+    "risk_level": "medium",
+    "findings": [
+        "Tentative de connexion échouée",
+        "Adresse IP inconnue détectée",
+        "Connexion inhabituelle",
+        "Connexion détectée depuis une IP inconnue",
+        "Trafic réseau inhabituel",
+        "Port inhabituel détecté",
+        "Attention : la vérification LLM n'a pas abouti. Les conclusions doivent être examinées manuellement."
+    ],
+    "recommendations": [
+        "Effectuer une vérification approfondie de toutes les IP inconnues et les activités suspectes.",
+        "Mettre à jour les pare-feu pour bloquer automatiquement les connexions suspectes.",
+        "Augmenter les logs pour avoir une meilleure trace de l'activité réseau et des tentatives de connexion.",
+        "Effectuer des tests de vulnérabilité pour identifier toute faille potentielle.",
+        "Former le personnel à la détection des menaces et à la sécurité informatique."
+    ],
+    "verification_status": "issues_found",
+    "verification_complete": false,
+    "generated_at": "2026-12-30T14:12:17+01:00"
+}
